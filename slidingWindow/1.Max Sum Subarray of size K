@@ -1,0 +1,24 @@
+GFG
+
+class Solution {
+  public:
+    int maxSubarraySum(vector<int>& arr, int k) {
+        // code here
+        int n = arr.size();
+        int maxsum = INT_MIN;
+        int i = 0, j=0;
+        while(j <n){
+            int sum = sum + arr[j];
+            if(j-i+1 < k){
+                j++;
+            }
+            else if(j-i+1 == k){
+                maxsum = max(maxsum, sum);
+                sum = sum-arr[i];
+                i++;
+                j++;
+            }
+        }
+        return maxsum;
+    }
+};
